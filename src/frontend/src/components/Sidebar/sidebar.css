@@ -23,7 +23,8 @@
     flex-shrink: 0;
     min-height: 108px;
     box-sizing: border-box;
-    padding: 20px 26px;
+    padding: 20px 16px;
+    overflow: hidden;
 
     display: flex;
     align-items: center;
@@ -31,28 +32,13 @@
 
     color: var(--color-ivory);
     background-color: var(--color-deep-brown);
-
-    background-image:
-        linear-gradient(
-            135deg,
-            #6b5a48 0%,
-            var(--color-deep-brown) 100%
-        );
-}
-
-.sidebar-brand-info {
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 220px;
-    transition: opacity 0.2s ease, max-width 0.3s ease;
+    background-image: linear-gradient(135deg, #6b5a48 0%, var(--color-deep-brown) 100%);
 }
 
 .sidebar-brand {
     display: flex;
     align-items: center;
     gap: 12px;
-
-    transition: gap 0.3s ease;
 }
 
 .sidebar-logo {
@@ -60,6 +46,12 @@
     height: 48px;
     object-fit: contain;
     flex-shrink: 0;
+}
+
+.sidebar-brand-info {
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s ease 0.1s;
 }
 
 .sidebar-title {
@@ -79,7 +71,6 @@
     opacity: 0.8;
 }
 
-/* Conteúdo central */
 .sidebar-content {
     display: flex;
     flex-direction: column;
@@ -97,40 +88,38 @@
     flex-direction: column;
     gap: 8px;
 
-    padding: 12px;
+    padding: 12px;               /* fixo nos dois estados */
     overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
 
-    /* Firefox */
     scrollbar-width: thin;
-    scrollbar-color: #E7D9C5 transparent; /* alça | trilho */
+    scrollbar-color: #E7D9C5 transparent;
 }
 
-/* Chrome, Edge, Safari */
-.sidebar-navigation::-webkit-scrollbar {
-    width: 6px;
+.sidebar-navigation::-webkit-scrollbar { 
+    width: 6px; 
 }
 
 .sidebar-navigation::-webkit-scrollbar-track {
     background: transparent;
-    margin: 8px 0; /* evita a alça encostar no topo e na base */
+    margin: 8px 0;
 }
 
 .sidebar-navigation::-webkit-scrollbar-thumb {
-    background-color: #E7D9C5;       /* Areia */
+    background-color: #E7D9C5;
     border-radius: 999px;
 }
 
 .sidebar-navigation::-webkit-scrollbar-thumb:hover {
-    background-color: #A78B65;       /* Caramelo */
+    background-color: #A78B65;
 }
 
-/* Configurações */
 .sidebar-settings {
     flex-shrink: 0;
-    padding: 24px 12px 12px;
+    padding: 24px 12px 12px;     /* mesmo 12px lateral da nav */
 }
 
-/* Divisor */
 .sidebar-divider {
     border: none;
     border-top: 1px solid rgba(167, 139, 101, 0.35);
@@ -140,30 +129,27 @@
 
 /* #region Rodapé */
 .sidebar-footer {
+    position: relative;
     flex-shrink: 0;
-    min-height: 200px;
-    padding: 20px;
-
-    display: flex;
-    align-items: flex-end;
-    gap: 16px;
-
+    height: 200px;
+    box-sizing: border-box;
+    overflow: hidden;
     color: var(--color-ivory);
+
     background-image: url('../../assets/images/icons/footer-hills.svg');
     background-repeat: no-repeat;
     background-position: center bottom;
-    background-size: contain;
+    background-size: auto 100%;
 }
 
-.sidebar.collapsed .sidebar-footer {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 20px 0;
-
-    min-height: 200px;
-    background-size: auto 100%;
-    background-position: center bottom;
+/* Texto expandido: largura fixa, nunca reflui */
+.sidebar-footer-content {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    width: 210px;
+    opacity: 1;
+    transition: opacity 0.2s ease 0.1s;
 }
 
 .sidebar-footer-content p {
@@ -171,35 +157,62 @@
     font-family: var(--font-editorial);
     font-style: italic;
     font-size: 16px;
-    color: var(--color-ivory);
     line-height: 1.4;
 }
 
 .sidebar-footer-content span {
     font-size: 12px;
     letter-spacing: 0.08em;
-    color: var(--color-ivory);
 }
 
-.sidebar-footer-content {
-    flex: 1;
-    min-width: 0;
+/* Versão mini */
+.sidebar-footer-mini {
+    position: absolute;
+    left: 0;
+    bottom: 76px;
+    width: 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
 }
 
+.sidebar-footer-quote {
+    font-family: var(--font-editorial);
+    font-size: 32px;
+    line-height: 0.8;
+}
+
+.sidebar-footer-label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    line-height: 1;
+}
+
+/* Botão */
 .sidebar-toggle {
-    display: grid;
+    position: absolute;
+    bottom: 20px;
+    left: 258px;                 /* 320 - 20 - 42 */
     width: 42px;
     height: 42px;
     padding: 0;
+
+    display: grid;
     place-items: center;
-    flex-shrink: 0;
 
     border: 1px solid var(--color-ivory);
     border-radius: 50%;
     background-color: rgba(247, 243, 235, 0.16);
     color: var(--color-ivory);
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: left 0.3s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .sidebar-toggle:hover {
@@ -209,25 +222,12 @@
 /* #endregion */
 
 /* #region Estado recolhido */
-
-/* Cabeçalho: só o ícone, centralizado */
-.sidebar.collapsed .sidebar-header {
-    padding: 20px 0;
-    justify-content: center;
-}
-
-.sidebar.collapsed .sidebar-brand {
-    gap: 0;
-}
-
 .sidebar.collapsed .sidebar-brand-info {
     opacity: 0;
-    max-width: 0;
+    transition-delay: 0s;
 }
 
-/* Navegação: só ícones, centralizados */
 .sidebar.collapsed .sidebar-navigation {
-    padding: 12px 16px;
     scrollbar-width: none;
 }
 
@@ -235,33 +235,18 @@
     display: none;
 }
 
-.sidebar.collapsed .sidebar-settings {
-    padding: 24px 16px 12px;
+.sidebar.collapsed .sidebar-footer-content {
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s;
 }
 
-/* Rodapé */
-.sidebar.collapsed .sidebar-footer {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 20px 0;
+.sidebar.collapsed .sidebar-footer-mini {
+    opacity: 1;
+    transition-delay: 0.15s;
 }
 
-.sidebar-footer-mini {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-}
-
-.sidebar-footer-quote {
-    font-family: var(--font-editorial);
-    font-size: 36px;
-    line-height: 1;
-}
-
-.sidebar-footer-label {
-    font-size: 10px;
-    letter-spacing: 0.1em;
+.sidebar.collapsed .sidebar-toggle {
+    left: 19px;
 }
 /* #endregion */

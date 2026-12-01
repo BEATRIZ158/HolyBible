@@ -41,9 +41,7 @@ function Sidebar() {
             <header className="sidebar-header">
                 <div className="sidebar-brand">
 
-                    <img
-                        src={Logo}
-                        alt="Logo HolyBible"/>
+                    <img className="sidebar-logo" src={Logo} alt="Logo HolyBible" />
 
                     <div className="sidebar-brand-info">
                         <h1 className="sidebar-title">
@@ -86,28 +84,26 @@ function Sidebar() {
 
             {/* Sidebar Footer */}
             <footer className="sidebar-footer">
-                {collapsed ? (
-                    <div className="sidebar-footer-mini" aria-hidden="true">
-                        <span className="sidebar-footer-quote">“</span>
-                        <span className="sidebar-footer-label">DO DIA</span>
-                    </div>
-                ) : (
-                    <div className="sidebar-footer-content">
-                        <p>“Lâmpada para os meus pés é tua palavra e luz para o meu caminho.”</p>
-                        <span>SALMOS 119:105</span>
-                    </div>
-                )}
+                <div className="sidebar-footer-content" aria-hidden={collapsed}>
+                    <p>“Lâmpada para os meus pés é tua palavra e luz para o meu caminho.”</p>
+                    <span>SALMOS 119:105</span>
+                </div>
 
-                <button type="button"
-                        className="sidebar-toggle"
-                        onClick={() => setCollapsed((prev) => !prev)}
-                        aria-expanded={!collapsed}
-                        aria-label={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}
-                        title={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}>
-                        {collapsed ? 
-                            ( <ChevronsRight size={24} strokeWidth={1.5} /> ) 
-                                : 
-                            ( <ChevronsLeft size={24} strokeWidth={1.5} /> )}
+                <div className="sidebar-footer-mini" aria-hidden={!collapsed}>
+                    <span className="sidebar-footer-quote">“</span>
+                    <span className="sidebar-footer-label">DO DIA</span>
+                </div>
+
+                <button
+                    type="button"
+                    className="sidebar-toggle"
+                    onClick={() => setCollapsed((prev) => !prev)}
+                    aria-expanded={!collapsed}
+                    aria-label={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}
+                    title={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}>
+                    {collapsed
+                        ? <ChevronsRight size={24} strokeWidth={1.5} />
+                        : <ChevronsLeft size={24} strokeWidth={1.5} />}
                 </button>
             </footer>
 

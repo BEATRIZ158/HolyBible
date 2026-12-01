@@ -1,10 +1,12 @@
 .sidebar-item {
-    display: flex;
+display: flex;
     align-items: center;
     gap: 16px;
     width: 100%;
+    box-sizing: border-box;
 
-    padding: 12px;
+    padding: 12px 17px;
+    overflow: hidden;
     border: 0;
     border-radius: var(--radius-md);
     background-color: transparent;
@@ -39,6 +41,12 @@
 
 .sidebar-label {
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s ease 0.1s;
+}
+
+.sidebar.collapsed .sidebar-label {
+    opacity: 0;
+    transition-delay: 0s;
 }
