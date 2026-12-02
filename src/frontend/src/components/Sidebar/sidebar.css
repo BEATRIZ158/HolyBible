@@ -249,4 +249,10 @@
 .sidebar.collapsed .sidebar-toggle {
     left: 19px;
 }
+
+@media (max-width: 767px) {
+    .sidebar-toggle {
+        display: none;
+    }
+}
 /* #endregion */

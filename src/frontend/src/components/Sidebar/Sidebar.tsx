@@ -1,6 +1,7 @@
 import './sidebar.css';
 import Logo from '../../assets/images/icons/holybible-icon.svg';
 import SidebarItem from './SidebarItem';
+import { useResponsiveSidebar } from '../../hooks/useResponsiveSidebar';
 import { Home, BookOpen, Compass, Sun, CalendarDays, Bookmark, SlidersHorizontal, ChevronsLeft, ChevronsRight, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -31,7 +32,7 @@ const menuItems: MenuItem[] = [
 const settingsItem: MenuItem = { id: 'settings', label: 'Configurações', icon: SlidersHorizontal };
 
 function Sidebar() {
-    const [collapsed, setCollapsed] = useState(false);
+    const { collapsed, toggleCollapsed } = useResponsiveSidebar();
     const [activeItemId, setActiveItemId] = useState<SidebarItemId>('bible');
 
     return (
@@ -97,7 +98,7 @@ function Sidebar() {
                 <button
                     type="button"
                     className="sidebar-toggle"
-                    onClick={() => setCollapsed((prev) => !prev)}
+                    onClick={toggleCollapsed}
                     aria-expanded={!collapsed}
                     aria-label={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}
                     title={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}>
