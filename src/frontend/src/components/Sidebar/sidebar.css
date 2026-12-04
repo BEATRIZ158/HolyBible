@@ -68,7 +68,6 @@
     font-weight: 400;
     letter-spacing: 2px;
     color: var(--color-ivory);
-    opacity: 0.8;
 }
 
 .sidebar-content {
@@ -158,6 +157,11 @@
     font-style: italic;
     font-size: 16px;
     line-height: 1.4;
+}
+
+.sidebar-footer-content .sidebar-footer-label {
+    display: block;
+    margin-bottom: 15px;
 }
 
 .sidebar-footer-content span {
@@ -256,3 +260,8 @@
     }
 }
 /* #endregion */
+
+.sidebar-toggle:focus-visible {
+    outline: 2px solid var(--color-ivory);
+    outline-offset: 3px;
+}

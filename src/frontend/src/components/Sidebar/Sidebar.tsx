@@ -36,7 +36,9 @@ function Sidebar() {
     const [activeItemId, setActiveItemId] = useState<SidebarItemId>('bible');
 
     return (
-        <aside className={`sidebar${collapsed ? ' collapsed' : ''}`}>
+        <aside 
+            id="sidebar" 
+            className={`sidebar${collapsed ? ' collapsed' : ''}`}>
 
             {/* Sidebar Header */}
             <header className="sidebar-header">
@@ -60,24 +62,28 @@ function Sidebar() {
             {/* Sidebar Content */}
             <div className="sidebar-content">
 
-                <nav className="sidebar-navigation">
-                    {menuItems.map((item) => (
-                        <SidebarItem
-                            key={item.id}
-                            {...item}
-                            active={item.id === activeItemId}
-                            onSelect={() => setActiveItemId(item.id)}
-                        />
-                    ))}
+                <nav id="sidebar-navigation"
+                     className="sidebar-navigation"
+                     aria-label='Navegação principal'>
+                        {menuItems.map((item) => (
+                            <SidebarItem
+                                key={item.id}
+                                {...item}
+                                active={item.id === activeItemId}
+                                onSelect={() => setActiveItemId(item.id)}
+                            />
+                        ))}
                 </nav>
 
                 <div className="sidebar-settings">
-                    <SidebarItem
-                        {...settingsItem}
-                        active={settingsItem.id === activeItemId}
-                        onSelect={() => setActiveItemId(settingsItem.id)}
-                    />
-                    
+                    <nav aria-label="Configurações">
+                        <SidebarItem
+                            {...settingsItem}
+                            active={settingsItem.id === activeItemId}
+                            onSelect={() => setActiveItemId(settingsItem.id)}
+                        />
+                    </nav>
+
                     <hr className="sidebar-divider" />
                 </div>
 
@@ -86,6 +92,7 @@ function Sidebar() {
             {/* Sidebar Footer */}
             <footer className="sidebar-footer">
                 <div className="sidebar-footer-content" aria-hidden={collapsed}>
+                    <span className="sidebar-footer-label">VERSÍCULO DO DIA</span>
                     <p>“Lâmpada para os meus pés é tua palavra e luz para o meu caminho.”</p>
                     <span>SALMOS 119:105</span>
                 </div>
@@ -99,6 +106,7 @@ function Sidebar() {
                     type="button"
                     className="sidebar-toggle"
                     onClick={toggleCollapsed}
+                    aria-controls="sidebar"
                     aria-expanded={!collapsed}
                     aria-label={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}
                     title={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}>
