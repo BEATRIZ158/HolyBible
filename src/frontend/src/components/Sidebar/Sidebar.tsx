@@ -3,7 +3,7 @@ import Logo from '../../assets/images/icons/holybible-icon.svg';
 import SidebarItem from './SidebarItem';
 import { useResponsiveSidebar } from '../../hooks/useResponsiveSidebar';
 import { Home, BookOpen, Compass, Sun, CalendarDays, Bookmark, SlidersHorizontal, ChevronsLeft, ChevronsRight, type LucideIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, type KeyboardEvent } from 'react';
 
 type SidebarItemId =
     | 'home'
@@ -18,22 +18,43 @@ interface MenuItem {
     id: SidebarItemId;
     label: string;
     icon: LucideIcon;
+    to: string;
+    end?: boolean;
 }
 
 const menuItems: MenuItem[] = [
-    { id: 'home', label: 'Início', icon: Home },
-    { id: 'bible', label: 'Bíblia', icon: BookOpen },
-    { id: 'explore', label: 'Explore', icon: Compass },
-    { id: 'devotionals', label: 'Devocionais', icon: Sun },
-    { id: 'reading-plans', label: 'Planos de Leitura', icon: CalendarDays },
-    { id: 'favorites', label: 'Favoritos', icon: Bookmark },
+    { id: 'home', label: 'Início', icon: Home, to: '/', end: true },
+    { id: 'bible', label: 'Bíblia', icon: BookOpen, to: '/biblia' },
+    { id: 'explore', label: 'Explore', icon: Compass, to: '/explore' },
+    { id: 'devotionals', label: 'Devocionais', icon: Sun, to: '/devocionais' },
+    { id: 'reading-plans', label: 'Planos de Leitura', icon: CalendarDays, to: '/planos-de-leitura' },
+    { id: 'favorites', label: 'Favoritos', icon: Bookmark, to: '/favoritos' },
 ];
 
-const settingsItem: MenuItem = { id: 'settings', label: 'Configurações', icon: SlidersHorizontal };
+const settingsItem: MenuItem = { id: 'settings', label: 'Configurações', icon: SlidersHorizontal, to: '/configuracoes' };
 
 function Sidebar() {
     const { collapsed, toggleCollapsed } = useResponsiveSidebar();
-    const [activeItemId, setActiveItemId] = useState<SidebarItemId>('bible');
+    const sidebarItemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+    const sidebarItemCount = menuItems.length + 1;
+
+    function handleSidebarItemKeyDown(event: KeyboardEvent<HTMLAnchorElement>, currentIndex: number) {
+        const direction = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+
+        if (direction === 0) {
+            return;
+        }
+
+        const nextIndex = (currentIndex + direction + sidebarItemCount) % sidebarItemCount;
+        const nextItem = sidebarItemRefs.current[nextIndex];
+
+        if (!nextItem) {
+            return;
+        }
+
+        event.preventDefault();
+        nextItem.focus();
+    }
 
     return (
         <aside 
@@ -65,12 +86,14 @@ function Sidebar() {
                 <nav id="sidebar-navigation"
                      className="sidebar-navigation"
                      aria-label='Navegação principal'>
-                        {menuItems.map((item) => (
+                        {menuItems.map((item, index) => (
                             <SidebarItem
                                 key={item.id}
                                 {...item}
-                                active={item.id === activeItemId}
-                                onSelect={() => setActiveItemId(item.id)}
+                                ref={(element) => {
+                                    sidebarItemRefs.current[index] = element;
+                                }}
+                                onKeyDown={(event) => handleSidebarItemKeyDown(event, index)}
                             />
                         ))}
                 </nav>
@@ -79,8 +102,10 @@ function Sidebar() {
                     <nav aria-label="Configurações">
                         <SidebarItem
                             {...settingsItem}
-                            active={settingsItem.id === activeItemId}
-                            onSelect={() => setActiveItemId(settingsItem.id)}
+                            ref={(element) => {
+                                sidebarItemRefs.current[menuItems.length] = element;
+                            }}
+                            onKeyDown={(event) => handleSidebarItemKeyDown(event, menuItems.length)}
                         />
                     </nav>
 
