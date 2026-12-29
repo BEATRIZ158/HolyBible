@@ -1,16 +1,21 @@
+import { forwardRef, type KeyboardEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
 
 import './SidebarItem.css'
 
 type SidebarItemProps = {
   label: string
   icon: LucideIcon
-  active?: boolean
-  href?: string
-  onSelect?: () => void
+  to: string
+  end?: boolean
+  onKeyDown?: (event: KeyboardEvent<HTMLAnchorElement>) => void
 }
 
-function SidebarItem({ label, icon: Icon, active = false, href, onSelect }: SidebarItemProps) {
+const SidebarItem = forwardRef<HTMLAnchorElement, SidebarItemProps>(function SidebarItem(
+  { label, icon: Icon, to, end = false, onKeyDown },
+  ref,
+) {
   const content = (
     <>
       <Icon className="sidebar-icon" size={22} strokeWidth={1.5} />
@@ -18,30 +23,18 @@ function SidebarItem({ label, icon: Icon, active = false, href, onSelect }: Side
     </>
   )
 
-  if (href) {
-    return (
-      <a
-        className={`sidebar-item${active ? ' active' : ''}`}
-        href={href}
-        title={label}
-        aria-current={active ? 'page' : undefined}
-      >
-        {content}
-      </a>
-    )
-  }
-
   return (
-    <button
-      type="button"
-      className={`sidebar-item${active ? ' active' : ''}`}
+    <NavLink
+      to={to}
+      end={end}
+      ref={ref}
+      onKeyDown={onKeyDown}
+      className={({ isActive }) => `sidebar-item${isActive ? ' active' : ''}`}
       title={label}
-      aria-current={active ? 'page' : undefined}
-      onClick={onSelect}
     >
       {content}
-    </button>
+    </NavLink>
   )
-}
+})
 
 export default SidebarItem

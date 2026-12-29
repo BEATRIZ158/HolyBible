@@ -1,17 +1,15 @@
-import type React from 'react'
+import { Outlet } from 'react-router-dom'
 
 import Sidebar from '../../components/Sidebar/Sidebar'
 import './MainLayout.css'
 
-type MainLayoutProps = {
-  children: React.ReactNode
-}
-
-function MainLayout({ children }: MainLayoutProps) {
+function MainLayout() {
   return (
     <div className="app-layout">
       <Sidebar />
-      <main className="main-content">{children}</main>
+      <main className="main-content">
+        <Outlet />
+      </main>
     </div>
   )
 }

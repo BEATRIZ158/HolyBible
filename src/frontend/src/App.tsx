@@ -1,10 +1,8 @@
 import './App.css'
-import MainLayout from './layouts/MainLayout/MainLayout'
+import AppRoutes from './routes/AppRoutes'
 
 function App() {
-  return (
-    <MainLayout>{null}</MainLayout>
-  )
+  return <AppRoutes />
 }
 
 export default App
